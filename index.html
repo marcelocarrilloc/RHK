@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flujo de efectivo RHK</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RHK">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0a2540">
+<style>
+html,body{margin:0;height:100%;background:#0a2540;color:#fff;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;padding-top:env(safe-area-inset-top);box-sizing:border-box;background:#0a2540}
+.msg{min-height:100%;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box}
+.msg img{width:72px;height:72px;border-radius:18px;margin-bottom:16px}
+.msg p{max-width:340px;color:#a9c3dc;margin:6px auto}
+.load{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;transition:opacity .4s}
+.load img{width:72px;height:72px;border-radius:18px;animation:p 1.4s ease-in-out infinite}
+@keyframes p{50%{opacity:.5}}
+</style>
+</head>
+<body>
+<script>
+(function(){
+  var APP = "https://script.google.com/macros/s/AKfycby65R5rUpSd29htz_Ia7EO90E8hRILPbvW0BLMAHzrletDkFS1xDYLFqdu69sSorUsI/exec"; // URL de la app web de Apps Script (termina en /exec)
+  var k = new URLSearchParams(location.search).get('k');
+  try { if (k) localStorage.setItem('rhk-k', k); else k = localStorage.getItem('rhk-k'); } catch (e) {}
+  if (!k || !/^[A-Za-z0-9]{10,64}$/.test(k)) {
+    document.body.innerHTML = '<div class="msg"><div><img src="icon-180.png" alt="RHK"><h1 style="font-size:22px;margin:0">Flujo de efectivo RHK</h1><p>Abre el enlace completo que te compartieron para entrar.</p></div></div>';
+    return;
+  }
+  var load = document.createElement('div'); load.className = 'load'; load.innerHTML = '<img src="icon-180.png" alt="">';
+  var f = document.createElement('iframe');
+  f.title = 'Flujo de efectivo RHK';
+  f.src = APP + '?k=' + encodeURIComponent(k);
+  f.onload = function(){ load.style.opacity = '0'; setTimeout(function(){ load.remove(); }, 450); };
+  document.body.appendChild(f); document.body.appendChild(load);
+})();
+</script>
+</body>
+</html>
