@@ -1,8 +1,6 @@
 {
   "name": "Flujo de efectivo RHK",
   "short_name": "RHK",
-  "start_url": "./",
-  "scope": "./",
   "display": "standalone",
   "background_color": "#0a2540",
   "theme_color": "#0a2540",

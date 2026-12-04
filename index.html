@@ -36,7 +36,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:5
   var k = new URLSearchParams(location.search).get('k');
   try { if (k) localStorage.setItem('rhk-k', k); else k = localStorage.getItem('rhk-k'); } catch (e) {}
   var box = document.getElementById('box'), msg = document.getElementById('msg');
-  if (!k || !/^[A-Za-z0-9]{10,64}$/.test(k)) { msg.textContent = 'Abre el enlace completo que te compartieron para entrar.'; return; }
+  if (!k || !/^[A-Za-z0-9]{10,64}$/.test(k)) { msg.textContent = (window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)) ? 'Este acceso se guardó sin tu clave. Bórralo de la pantalla de inicio y vuelve a agregarlo abriendo primero tu enlace completo.' : 'Abre el enlace completo que te compartieron para entrar.'; return; }
   var url = APP + '?k=' + encodeURIComponent(k);
   var standalone = (window.navigator.standalone === true) || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
   if (standalone) { location.replace(url); return; }
